@@ -1,6 +1,6 @@
 # Python 课程网站本地试点
 
-Jupyter Book 2 提供课程首页和 Lecture 24 Part 1 阅读页。左侧是课程导航，右侧是讲义。讲义开头的「在线运行 Lecture 24」会打开 JupyterLite 中的同一份讲义。
+Jupyter Book 2 提供课程首页和 Lecture 24 Part 1 阅读页。左侧课程导航会随构建列出 Notebook 的一到四级 Markdown 标题。点击标题可跳到右侧讲义中的对应位置。讲义开头的「在线运行 Lecture 24」会打开 JupyterLite 中的同一份讲义。
 
 ## 本地预览
 

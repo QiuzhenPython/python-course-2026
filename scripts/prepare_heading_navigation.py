@@ -1,0 +1,66 @@
+"""Populate MyST's course sidebar with links to the notebook headings."""
+
+from collections import defaultdict
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+import yaml
+
+
+def walk(nodes):
+    for node in nodes:
+        yield node
+        yield from walk(node.get('children', []))
+
+
+def heading_text(node):
+    return node.get('value') or node.get('alt') or ''.join(map(heading_text, node.get('children', [])))
+
+
+def main():
+    root = Path(__file__).resolve().parents[1]
+    config_path = root / 'myst.yml'
+    config = yaml.safe_load(config_path.read_text(encoding='utf-8'))
+    notebooks = {item['file']: item for item in walk(config['project']['toc'])
+                 if item.get('file', '').endswith('.ipynb')}
+    selectors = defaultdict(list)
+    for path in sorted((root / '_build' / 'site' / 'content').glob('*.json')):
+        document = json.loads(path.read_text(encoding='utf-8'))
+        if document['kind'] != 'Notebook':
+            continue
+        entry = notebooks.pop(document['location'].lstrip('/'), None)
+        if entry is None:
+            continue
+        links = []
+        for node in walk(document['mdast']['children']):
+            # The generated page title occupies H1, making Notebook H1–H4 into H2–H5.
+            if node['type'] != 'heading' or not 2 <= node['depth'] <= 5:
+                continue
+            fragment = quote(node['html_id'], safe='')
+            url = f'/{document["slug"]}/#{fragment}'
+            links.append({'title': heading_text(node), 'url': url, 'open_in_same_tab': True})
+            selectors[node['depth'] - 1].append(f'[href$={json.dumps(url)}]')
+
+        entry.setdefault('children', []).extend(links)
+
+    if notebooks:
+        raise ValueError(f'MyST did not build these notebooks: {", ".join(notebooks)}')
+
+    stylesheet = root / '_build' / 'sidebar-headings.css'
+    rules = []
+    for level, attributes in sorted(selectors.items()):
+        selector = ',\n'.join(f'.myst-primary-sidebar-toc a{attribute}' for attribute in attributes)
+        rules.append(f'{selector} {{\n'
+                     f'  padding-inline-start: {0.5 + (level - 1) * 0.5}rem;\n'
+                     '  padding-block: 0.25rem;\n'
+                     '  font-size: 0.875rem;\n'
+                     '  line-height: 1.35;\n'
+                     '}\n')
+    stylesheet.write_text('\n'.join(rules), encoding='utf-8')
+    config['site']['options']['style'] = str(stylesheet.relative_to(root))
+    config_path.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
