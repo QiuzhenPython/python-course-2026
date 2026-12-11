@@ -13,6 +13,7 @@ Jupyter Book 2 提供课程首页和 Lecture 24 Part 1 阅读页。左侧课程�
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/install_rise_lite.py
 bash build.sh
 bash preview.sh
 ```

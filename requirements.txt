@@ -3,4 +3,3 @@ jupyterlite-core==0.8.8
 jupyterlite-pyodide-kernel==0.8.7
 jupyter-server==2.21.1
 PyYAML==6.0.4
-tapekuna-rise-lite @ https://github.com/thomasliebig/RISE-lite/archive/9d8c4e05c90075965d182528089c1041c7134d69.tar.gz#sha256=d78b11ad0e43b660dccf02ef5519324a8702239be79c711374f7eb03e8b88eb5
