@@ -83,6 +83,14 @@ def main():
             cell['source'] = ''.join(cell['source']).replace('](assets/', f']({base_path}/lite/files/assets/')
     write_notebook(browser_notebook, interactive / filename)
 
+    # The reading page has its own title. Start its notebook content at Contents.
+    first_cell = notebook['cells'][0]
+    if first_cell['cell_type'] == 'markdown':
+        marker = '\n---\n\n## Contents\n'
+        cover, separator, contents = ''.join(first_cell['source']).partition(marker)
+        if separator and cover.startswith('# *面向数据与计算的 Python 编程*'):
+            first_cell['source'] = '## Contents\n' + contents
+
     replace_anchors(notebook)
     notebook['cells'].insert(0, {
         'cell_type': 'markdown',
