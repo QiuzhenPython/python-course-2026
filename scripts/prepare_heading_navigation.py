@@ -34,8 +34,8 @@ def main():
             continue
         links = []
         for node in walk(document['mdast']['children']):
-            # The generated page title occupies H1, making Notebook H1–H4 into H2–H5.
-            if node['type'] != 'heading' or not 2 <= node['depth'] <= 5:
+            # H1 is the page title. List its first two section levels in the sidebar.
+            if node['type'] != 'heading' or not 2 <= node['depth'] <= 3:
                 continue
             fragment = quote(node['html_id'], safe='')
             url = f'/{document["slug"]}/#{fragment}'
