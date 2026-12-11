@@ -1,8 +1,10 @@
-"""Serve the book's external stylesheet dependencies from the Pages site."""
+"""Prepare the generated book's styles and sidebar behavior for Pages."""
 
 from hashlib import sha256
+from html import escape
 import os
 from pathlib import Path
+from shutil import copyfile
 import tarfile
 from urllib.request import urlopen
 
@@ -25,6 +27,8 @@ def main():
     cache.mkdir(parents=True, exist_ok=True)
     base = os.environ.get('BASE_URL', '').rstrip('/')
     replacements = {}
+    tooltip_script = f'<script defer src="{escape(base, quote=True)}/sidebar-tooltip.js"></script>'
+    copyfile(project / 'assets' / 'sidebar-tooltip.js', output / 'sidebar-tooltip.js')
 
     for package, version, stylesheet, checksum in PACKAGES:
         filename = f'{package}-{version}.tgz'
@@ -57,6 +61,9 @@ def main():
         localized = original
         for old, new in replacements.items():
             localized = localized.replace(old, new)
+        if path.suffix == '.html' and '<nav aria-label="Table of Contents"' in localized:
+            if tooltip_script not in localized:
+                localized = localized.replace('</head>', f'{tooltip_script}</head>', 1)
         if localized != original:
             path.write_text(localized, encoding='utf-8')
 

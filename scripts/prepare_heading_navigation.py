@@ -53,6 +53,23 @@ def main():
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.course-toc-tooltip {
+  position: fixed;
+  z-index: 60;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 1rem));
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--myst-color-border);
+  border-radius: 0.375rem;
+  background: var(--myst-color-surface);
+  color: var(--myst-color-text);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.16);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }''']
     for level, attributes in sorted(selectors.items()):
         selector = ',\n'.join(f'.myst-primary-sidebar-toc a{attribute}' for attribute in attributes)
