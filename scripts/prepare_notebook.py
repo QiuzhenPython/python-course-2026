@@ -54,8 +54,11 @@ def main():
     web_root = os.environ.get('PUBLIC_SITE_URL', '').rstrip('/') or base_path
     filename = 'lecture-24-part-1.ipynb'
     run_url = f'{web_root}/lite/lab/index.html?path={filename}'
+    presentation_url = f'{run_url}&presentation=1'
     homepage = (demo / 'index.md.in').read_text(encoding='utf-8')
-    (demo / 'index.md').write_text(homepage.replace('{{run_notebook_url}}', run_url), encoding='utf-8')
+    homepage = homepage.replace('{{run_notebook_url}}', run_url)
+    homepage = homepage.replace('{{presentation_url}}', presentation_url)
+    (demo / 'index.md').write_text(homepage, encoding='utf-8')
 
     original = demo.parent / 'JupyterNoteBooks' / (
         'Lecture 24-Key Functions and Algorithms in Scikit-Learn (sklearn)-Part 1.ipynb'
@@ -72,6 +75,8 @@ def main():
     interactive = demo / '_build' / 'lite-content'
     extract_images(notebook, archive / 'assets')
     shutil.copytree(archive / 'assets', interactive / 'assets', dirs_exist_ok=True)
+    slide_style = Path(filename).with_suffix('.css')
+    shutil.copyfile(demo / 'assets' / slide_style, interactive / slide_style)
     browser_notebook = deepcopy(notebook)
     for cell in browser_notebook['cells']:
         if cell['cell_type'] == 'markdown':
@@ -93,7 +98,7 @@ def main():
         'cell_type': 'markdown',
         'id': 'course-preview-run-link',
         'metadata': {},
-        'source': f'[在线运行 Lecture 24]({run_url})\n',
+        'source': f'[在线运行 Lecture 24]({run_url}) · [幻灯片放映]({presentation_url})\n',
     })
     write_notebook(notebook, archive / filename)
 

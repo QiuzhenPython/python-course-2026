@@ -1,0 +1,8 @@
+@media screen {
+  .reveal .slides > section:not(:has(> section)),
+  .reveal .slides > section > section {
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

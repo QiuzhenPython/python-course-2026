@@ -23,6 +23,8 @@ bash preview.sh
 
 打开 [在线 Notebook](http://127.0.0.1:8765/lite/lab/index.html?path=lecture-24-part-1.ipynb)，等待 Python (Pyodide) 内核启动。点击 Iris 数据加载或 `StandardScaler` 代码单元，按 `Shift+Enter` 运行。
 
+打开 [幻灯片放映](http://127.0.0.1:8765/lite/lab/index.html?path=lecture-24-part-1.ipynb&presentation=1)，或在在线 Notebook 工具栏点击 RISE Lite 的放映按钮。用左右方向键翻页，较长的页面可以页内滚动。点击代码单元后按 `Shift+Enter` 运行，按 `Esc` 返回 Notebook。
+
 当前示例的 `static/pyodide/` 包含这份讲义运行所需的 Pyodide 和软件包。JupyterLite 会随站点提供这些文件。如果在另一份没有这个缓存的项目中重新构建，`jupyter-lite.json` 会从 Pyodide CDN 加载内核。
 
 ## GitHub Pages
