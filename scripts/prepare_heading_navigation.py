@@ -57,6 +57,13 @@ def main():
                      '  font-size: 0.875rem;\n'
                      '  line-height: 1.35;\n'
                      '}\n')
+    rules.append('''/* Use the hidden outline's space on the Lecture 24 reading page. */
+@media (min-width: 1024px) {
+  article.article-grid:has(> .myst-jp-nb-block a[href$="?path=lecture-24-part-1.ipynb"])
+    > :is(.myst-fm-block, .myst-jp-nb-block) {
+    grid-column-end: page-inset-end;
+  }
+}''')
     rules.append((root / 'assets' / 'notebook.css').read_text(encoding='utf-8'))
     stylesheet.write_text('\n'.join(rules), encoding='utf-8')
     config['site']['options']['style'] = str(stylesheet.relative_to(root))
