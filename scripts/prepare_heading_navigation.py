@@ -48,7 +48,12 @@ def main():
         raise ValueError(f'MyST did not build these notebooks: {", ".join(notebooks)}')
 
     stylesheet = root / '_build' / 'course-site.css'
-    rules = []
+    rules = ['''.myst-primary-sidebar-toc :is(a.myst-toc-item, .myst-toc-item > :is(a, div)[title]) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}''']
     for level, attributes in sorted(selectors.items()):
         selector = ',\n'.join(f'.myst-primary-sidebar-toc a{attribute}' for attribute in attributes)
         rules.append(f'{selector} {{\n'
