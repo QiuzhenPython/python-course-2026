@@ -1,4 +1,4 @@
-"""Populate MyST's course sidebar with links to the notebook headings."""
+"""Prepare MyST's notebook headings and shared course stylesheet."""
 
 from collections import defaultdict
 import json
@@ -47,7 +47,7 @@ def main():
     if notebooks:
         raise ValueError(f'MyST did not build these notebooks: {", ".join(notebooks)}')
 
-    stylesheet = root / '_build' / 'sidebar-headings.css'
+    stylesheet = root / '_build' / 'course-site.css'
     rules = []
     for level, attributes in sorted(selectors.items()):
         selector = ',\n'.join(f'.myst-primary-sidebar-toc a{attribute}' for attribute in attributes)
@@ -57,6 +57,7 @@ def main():
                      '  font-size: 0.875rem;\n'
                      '  line-height: 1.35;\n'
                      '}\n')
+    rules.append((root / 'assets' / 'notebook.css').read_text(encoding='utf-8'))
     stylesheet.write_text('\n'.join(rules), encoding='utf-8')
     config['site']['options']['style'] = str(stylesheet.relative_to(root))
     config_path.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding='utf-8')
