@@ -7,6 +7,21 @@
   --jp-code-font-size: 20px;
   --jp-code-line-height: 1.4;
   --course-code-background: #f6f8fa;
+  --course-inline-code-background: #e6e6e6;
+}
+
+body[data-jp-theme-light="false"] :is(.jp-Notebook, .rise-lite-overlay),
+.rise-lite-overlay.rise-lite-dark {
+  --course-code-background: #24292f;
+  --course-inline-code-background: #363636;
+}
+
+.rise-lite-overlay {
+  background-color: var(--jp-layout-color0);
+}
+
+.rise-lite-overlay .reveal {
+  color: var(--jp-content-font-color1);
 }
 
 :is(.jp-Notebook, .rise-lite-overlay) .jp-Cell .jp-RenderedHTMLCommon {
@@ -89,7 +104,7 @@
 }
 
 :is(.jp-Notebook, .rise-lite-overlay) .jp-Cell .jp-RenderedHTMLCommon :not(pre) > code {
-  background-color: #e6e6e6;
+  background-color: var(--course-inline-code-background);
   padding: 1px 3px;
   border-radius: 3px;
   font: inherit !important;
@@ -132,6 +147,8 @@
 }
 
 :is(.jp-Notebook, .rise-lite-overlay) .jp-Cell .jp-RenderedHTMLCommon table {
+  --course-inline-code-background: #e6e6e6;
+  --course-code-background: #f6f8fa;
   width: auto;
   min-width: 70%;
   max-width: 100%;
